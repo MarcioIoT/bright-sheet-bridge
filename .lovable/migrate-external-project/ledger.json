@@ -1,0 +1,9 @@
+[
+ {"capability":"code","source":"github MarcioIoT/clever-sheet-app-maker (same TanStack Start template, identical dependencies)","outcome":"migrate","status":"in_progress","next_action":"copy src, verify build and tests"},
+ {"capability":"schema","source":"none (no database)","outcome":"not_applicable","status":"verified","next_action":""},
+ {"capability":"records","source":"Google Sheet 'Lancamentos' and 'Metas_Projetos' tabs; goals and cache in browser localStorage","outcome":"preserve external provider","status":"pending","next_action":"connect Google Sheets and confirm access to the spreadsheet"},
+ {"capability":"auth","source":"none","outcome":"not_applicable","status":"verified","next_action":""},
+ {"capability":"external providers","source":"Google Sheets connector gateway (LOVABLE_API_KEY, GOOGLE_SHEETS_API_KEY)","outcome":"preserve","status":"pending","next_action":"link Google Sheets connection to this project"},
+ {"capability":"public endpoints","source":"server functions without auth read/write the sheet","outcome":"preserve","status":"pending","next_action":"tell user the app is open to anyone with the link"},
+ {"capability":"verification","source":"","outcome":"","status":"pending","next_action":"build, tests, browser check"}
+]
