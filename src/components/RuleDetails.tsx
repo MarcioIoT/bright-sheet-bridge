@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { brl, rule503020, rule503020Status, summarize, type Tx } from "@/lib/finance";
+import { brl, rule503020, rule503020Status, spendByCategory, summarize, type Tx } from "@/lib/finance";
 import { healthHistory } from "@/lib/health-history";
 
 type Summary = ReturnType<typeof summarize>;
@@ -28,15 +28,6 @@ function TriBar({ s, className = "h-3" }: { s: Summary; className?: string }) {
       {items.map((b) => <span key={b.key} className={`block h-full ${b.color}`} style={{ width: `${(b.share / scale) * 100}%` }} />)}
     </span>
   );
-}
-
-function topCategories(s: Summary, wants: boolean) {
-  const totals: Record<string, number> = {};
-  for (const t of s.list) {
-    if (t.type === "ganho" || (t.essential === false) !== wants) continue;
-    totals[t.category] = (totals[t.category] ?? 0) + t.amount;
-  }
-  return Object.entries(totals).sort((a, b) => b[1] - a[1]);
 }
 
 export function RuleDetails({ txs, month, summary }: { txs: Tx[]; month: string; summary: Summary }) {
@@ -124,7 +115,7 @@ export function RuleDetails({ txs, month, summary }: { txs: Tx[]; month: string;
             {periodSummary.balance < 0 && <p className="mt-3 text-xs text-destructive">Os gastos passaram da renda em {brl(-periodSummary.balance)}; nada sobrou para o futuro.</p>}
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               {[{ title: "O que entrou em Necessidades", wants: false }, { title: "O que entrou em Desejos", wants: true }].map((group) => {
-                const rows = topCategories(periodSummary, group.wants);
+                const rows = spendByCategory(periodSummary, group.wants);
                 return (
                   <div key={group.title} className="min-w-0">
                     <h3 className="text-sm font-semibold">{group.title}</h3>

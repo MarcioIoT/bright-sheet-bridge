@@ -135,9 +135,26 @@ export function useFinance() {
   return { txs, goals, setGoals, add, remove, sync, reload };
 }
 
+/** Saídas divididas em essenciais e não essenciais: o que não está marcado como não essencial conta como essencial. */
+export function essentialSplit(s: ReturnType<typeof summarize>) {
+  const essential = s.out - s.nonEssential;
+  const share = (v: number) => (s.out > 0 ? v / s.out : 0);
+  return { essential, nonEssential: s.nonEssential, essentialShare: share(essential), nonEssentialShare: share(s.nonEssential) };
+}
+
+/** Saídas por categoria de um dos grupos (essenciais ou não essenciais), da maior para a menor. */
+export function spendByCategory(s: ReturnType<typeof summarize>, nonEssential: boolean) {
+  const totals: Record<string, number> = {};
+  for (const t of s.list) {
+    if (t.type === "ganho" || (t.essential === false) !== nonEssential) continue;
+    totals[t.category] = (totals[t.category] ?? 0) + t.amount;
+  }
+  return Object.entries(totals).sort((x, y) => y[1] - x[1]);
+}
+
 /** Regra 50/30/20 (Elizabeth Warren): necessidades, desejos e poupança como % da renda. */
 export function rule503020(s: ReturnType<typeof summarize>) {
-  const needs = s.out - s.nonEssential;
+  const needs = essentialSplit(s).essential;
   const r = (v: number) => (s.income > 0 ? v / s.income : 0);
   return { needs: r(needs), wants: r(s.nonEssential), savings: r(Math.max(0, s.balance)), needsValue: needs };
 }

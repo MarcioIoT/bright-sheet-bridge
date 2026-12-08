@@ -7,6 +7,7 @@ import { Methods } from "@/components/Methods";
 import { NavMenu } from "@/components/NavMenu";
 import { Projects } from "@/components/Projects";
 import { HealthDetails } from "@/components/HealthDetails";
+import { EssentialDetails } from "@/components/EssentialDetails";
 import { MetricDetails } from "@/components/MetricDetails";
 import { RuleDetails } from "@/components/RuleDetails";
 import { brl, CATEGORIES, healthScore, MONTHS, monthKey, parseQuick, PAYMENTS, summarize, useFinance, type Tx, type TxType } from "@/lib/finance";
@@ -82,7 +83,7 @@ function Index() {
           <MetricDetails metric="income" txs={txs} month={month} value={s.income} icon={<ArrowUpRight className="size-4 text-success" />} />
           <MetricDetails metric="out" txs={txs} month={month} value={s.out} icon={<ArrowDownRight className="size-4 text-destructive" />} sub={`Fixas ${brl(s.fixed)} · Variáveis ${brl(s.variable)}`} />
           <MetricDetails metric="balance" txs={txs} month={month} value={s.balance} tone={s.balance >= 0 ? "text-success" : "text-destructive"} sub={s.income ? `Taxa de poupança ${(s.savingsRate * 100).toFixed(1)}%` : "Sem entradas no mês"} />
-          <Stat label="Não essenciais" value={s.nonEssential} sub={s.out ? `${((s.nonEssential / s.out) * 100).toFixed(0)}% das saídas` : "—"} />
+          <EssentialDetails txs={txs} month={month} summary={s} />
           <RuleDetails txs={txs} month={month} summary={s} />
 
           <div className="min-w-0 rounded-3xl bg-card p-4 md:p-6 md:col-span-2">
@@ -161,16 +162,6 @@ function insight(s: ReturnType<typeof summarize>, goals: Record<string, number>)
   if (s.balance < 0) return `Atenção: você gastou ${brl(-s.balance)} a mais do que entrou.${over[0] ? ` O maior estouro é em ${over[0][0]}.` : ""}`;
   if (over[0]) return `Mês positivo, mas ${over[0][0]} passou da meta em ${brl(over[0][1] - (goals[over[0][0]] ?? 0))}.`;
   return `Ótimo! Você guardou ${(s.savingsRate * 100).toFixed(0)}% da renda e respeitou todas as metas.`;
-}
-
-function Stat({ label, value, icon, sub, tone }: { label: string; value: number; icon?: React.ReactNode; sub?: string; tone?: string }) {
-  return (
-    <div className="min-w-0 rounded-3xl bg-card p-4 md:p-6">
-      <p className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">{icon}{label}</p>
-      <p className={`mt-2 break-words font-mono text-xl md:text-2xl ${tone ?? ""}`}>{brl(value)}</p>
-      {sub && <p className="mt-1 text-xs text-muted-foreground">{sub}</p>}
-    </div>
-  );
 }
 
 function QuickAdd({ onAdd }: { onAdd: (t: Omit<Tx, "id">) => void }) {

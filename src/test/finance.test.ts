@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseQuick, rule503020Status, summarize, type Tx } from "../lib/finance";
+import { essentialSplit, parseQuick, rule503020Status, spendByCategory, summarize, type Tx } from "../lib/finance";
 
 const base = { payment: "Pix", description: "x", essential: true } as const;
 const txs: Tx[] = [
@@ -43,5 +43,25 @@ describe("regra 50/30/20 — diagnóstico", () => {
   });
   it("gives no verdict without income", () => {
     expect(status(0, 0, 0, 0)).toBe("Sem entradas no período");
+  });
+});
+
+describe("essenciais × não essenciais", () => {
+  it("splits outflows: anything not marked non-essential is essential", () => {
+    const split = essentialSplit(summarize(txs, "2026-11"));
+    expect(split.essential).toBe(400);
+    expect(split.nonEssential).toBe(100);
+    expect(split.essentialShare).toBe(0.8);
+    expect(split.nonEssentialShare).toBe(0.2);
+  });
+  it("has no shares without outflows", () => {
+    const split = essentialSplit(summarize(txs, "2026-01"));
+    expect(split.essentialShare).toBe(0);
+    expect(split.nonEssentialShare).toBe(0);
+  });
+  it("lists each group's categories", () => {
+    const s = summarize(txs, "2026-11");
+    expect(spendByCategory(s, false)).toEqual([["Moradia", 400]]);
+    expect(spendByCategory(s, true)).toEqual([["Lazer & Passeios", 100]]);
   });
 });
