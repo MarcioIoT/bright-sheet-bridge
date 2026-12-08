@@ -20,6 +20,21 @@ export function NavMenu<K extends string>({ items, tab, onSelect }: { items: rea
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Phones: the bottom bar slides away while scrolling down and returns on scroll up (CSS limits it to below md).
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = Math.max(0, window.scrollY);
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y < 24) setAway(false);
+      else if (Math.abs(y - last) < 8) return;
+      else setAway(y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const update = (next: NavPrefs) => {
     setPrefs(next);
     try { localStorage.setItem(NAV_PREFS_KEY, JSON.stringify(next)); } catch { /* storage unavailable */ }
@@ -37,7 +52,7 @@ export function NavMenu<K extends string>({ items, tab, onSelect }: { items: rea
   }, [tab, first, visible.length]);
 
   return (
-    <nav aria-label="Navegação principal" style={{ gridTemplateColumns: `repeat(${visible.length}, minmax(0, 1fr))` }} className="mobile-navigation fixed inset-x-0 bottom-0 z-40 grid border-t border-border bg-card md:static md:my-6 md:flex md:gap-2 md:border-0 md:bg-transparent">
+    <nav aria-label="Navegação principal" style={{ gridTemplateColumns: `repeat(${visible.length}, minmax(0, 1fr))` }} onFocus={() => setAway(false)} className={`mobile-navigation fixed inset-x-0 bottom-0 z-40 grid border-t border-border bg-card transition-[translate,opacity] duration-500 ease-out ${away ? "max-md:pointer-events-none max-md:translate-y-full max-md:opacity-0" : ""} md:static md:my-6 md:flex md:gap-2 md:border-0 md:bg-transparent`}>
       {visible.map(({ key, label, icon: Icon }, i) => (
         <ContextMenu key={key}>
           <ContextMenuTrigger asChild>
