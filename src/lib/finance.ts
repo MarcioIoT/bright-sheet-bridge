@@ -165,6 +165,28 @@ export function spendByType(s: ReturnType<typeof summarize>, type: Exclude<TxTyp
   return Object.entries(totals).sort((x, y) => y[1] - x[1]);
 }
 
+/** Cartão de crédito é a única forma de pagamento que vira fatura; as demais saem da conta na hora. */
+export const isCredit = (payment: string) => /cr[eé]dito/i.test(payment);
+
+/** Saídas divididas entre cartão de crédito (fatura a pagar) e pagamento à vista (já saiu da conta). */
+export function paymentSplit(s: ReturnType<typeof summarize>) {
+  const credit = s.list.filter((t) => t.type !== "ganho" && isCredit(t.payment)).reduce((a, t) => a + t.amount, 0);
+  const immediate = s.out - credit;
+  const share = (v: number) => (s.out > 0 ? v / s.out : 0);
+  return { credit, immediate, creditShare: share(credit), immediateShare: share(immediate) };
+}
+
+/** Saídas no cartão de crédito por categoria, ou à vista por forma de pagamento, da maior para a menor. */
+export function spendByPayment(s: ReturnType<typeof summarize>, credit: boolean) {
+  const totals: Record<string, number> = {};
+  for (const t of s.list) {
+    if (t.type === "ganho" || isCredit(t.payment) !== credit) continue;
+    const key = credit ? t.category : t.payment.trim() || "Não informado";
+    totals[key] = (totals[key] ?? 0) + t.amount;
+  }
+  return Object.entries(totals).sort((x, y) => y[1] - x[1]);
+}
+
 /** Regra 50/30/20 (Elizabeth Warren): necessidades, desejos e poupança como % da renda. */
 export function rule503020(s: ReturnType<typeof summarize>) {
   const needs = essentialSplit(s).essential;

@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { brl, essentialSplit, fixedVariableSplit, spendByCategory, spendByType, summarize, type Tx } from "@/lib/finance";
+import { brl, essentialSplit, fixedVariableSplit, paymentSplit, spendByCategory, spendByPayment, spendByType, summarize, type Tx } from "@/lib/finance";
 import { healthHistory } from "@/lib/health-history";
 
 type Summary = ReturnType<typeof summarize>;
 const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 
-type Kind = "essential" | "type";
+type Kind = "essential" | "type" | "payment";
 
 const TEXT: Record<Kind, { title: string; trigger: string; description: string; legend: string; note: string }> = {
   essential: {
@@ -23,9 +23,22 @@ const TEXT: Record<Kind, { title: string; trigger: string; description: string; 
     legend: "Em cada mês: fixos / variáveis, em % das saídas.",
     note: "Fixos e variáveis seguem o tipo de cada lançamento na planilha.",
   },
+  payment: {
+    title: "Cartão de crédito × À vista", trigger: "Ver detalhes de cartão de crédito e pagamentos à vista",
+    description: "Quanto das suas saídas foi para a fatura do cartão e quanto já saiu da conta, mês a mês e no ano.",
+    legend: "Em cada mês: cartão de crédito / à vista, em % das saídas.",
+    note: "O cartão de crédito aparece por categoria e conta no mês da compra, pela data do lançamento; à vista aparece por forma de pagamento (Pix, débito, dinheiro, boleto, transferência).",
+  },
 };
 
 function groups(s: Summary, kind: Kind) {
+  if (kind === "payment") {
+    const split = paymentSplit(s);
+    return [
+      { key: "credit", label: "Cartão de crédito", color: "bg-chart-2", value: split.credit, share: split.creditShare, rows: () => spendByPayment(s, true) },
+      { key: "immediate", label: "À vista", color: "bg-chart-1", value: split.immediate, share: split.immediateShare, rows: () => spendByPayment(s, false) },
+    ];
+  }
   if (kind === "type") {
     const split = fixedVariableSplit(s);
     return [
@@ -71,7 +84,7 @@ export function SplitDetails({ kind, txs, month, summary }: { kind: Kind; txs: T
             {groups(summary, kind).map((g) => (
               <span key={g.key} className="block min-w-0">
                 <span className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground"><span className={`size-2 shrink-0 rounded-full ${g.color}`} /><span className="truncate">{g.label}</span></span>
-                <span className="mt-1 block break-words font-mono text-base md:text-lg">{brl(g.value)}</span>
+                <span className="mt-1 block break-words font-mono text-base lg:text-lg">{brl(g.value)}</span>
                 <span className="block text-xs text-muted-foreground">{summary.out > 0 ? `${pct(g.share)} das saídas` : "—"}</span>
               </span>
             ))}

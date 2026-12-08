@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { essentialSplit, fixedVariableSplit, parseQuick, rule503020Status, spendByCategory, spendByType, summarize, type Tx } from "../lib/finance";
+import { essentialSplit, fixedVariableSplit, parseQuick, paymentSplit, spendByPayment, rule503020Status, spendByCategory, spendByType, summarize, type Tx } from "../lib/finance";
 
 const base = { payment: "Pix", description: "x", essential: true } as const;
 const txs: Tx[] = [
@@ -83,5 +83,31 @@ describe("fixos × variáveis", () => {
     const s = summarize(txs, "2026-11");
     expect(spendByType(s, "fixa")).toEqual([["Moradia", 400]]);
     expect(spendByType(s, "variavel")).toEqual([["Lazer & Passeios", 100]]);
+  });
+});
+
+describe("cartão de crédito × à vista", () => {
+  const paid: Tx[] = [
+    { ...base, id: "a", date: "2026-11-05", type: "ganho", category: "Salário CLT", amount: 1000, essential: null, payment: "Cartão de Crédito" },
+    { ...base, id: "b", date: "2026-11-06", type: "variavel", category: "Lazer & Passeios", amount: 100, payment: "Cartão de Crédito" },
+    { ...base, id: "c", date: "2026-11-07", type: "fixa", category: "Moradia", amount: 250, payment: "Pix" },
+    { ...base, id: "d", date: "2026-11-08", type: "variavel", category: "Farmácia & Saúde", amount: 50, payment: "Cartão de Débito" },
+  ];
+  it("counts only credit-card outflows as the future bill; everything else is immediate", () => {
+    const split = paymentSplit(summarize(paid, "2026-11"));
+    expect(split.credit).toBe(100);
+    expect(split.immediate).toBe(300);
+    expect(split.creditShare).toBe(0.25);
+    expect(split.immediateShare).toBe(0.75);
+  });
+  it("has no shares without outflows", () => {
+    const split = paymentSplit(summarize(paid, "2026-01"));
+    expect(split.creditShare).toBe(0);
+    expect(split.immediateShare).toBe(0);
+  });
+  it("lists the card by category and immediate payments by method", () => {
+    const s = summarize(paid, "2026-11");
+    expect(spendByPayment(s, true)).toEqual([["Lazer & Passeios", 100]]);
+    expect(spendByPayment(s, false)).toEqual([["Pix", 250], ["Cartão de Débito", 50]]);
   });
 });

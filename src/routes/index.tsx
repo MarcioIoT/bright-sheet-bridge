@@ -84,9 +84,10 @@ function Index() {
           <MetricDetails metric="income" txs={txs} month={month} value={s.income} icon={<ArrowUpRight className="size-4 text-success" />} />
           <MetricDetails metric="out" txs={txs} month={month} value={s.out} icon={<ArrowDownRight className="size-4 text-destructive" />} sub={`Fixas ${brl(s.fixed)} · Variáveis ${brl(s.variable)}`} />
           <MetricDetails metric="balance" className="md:col-span-2" txs={txs} month={month} value={s.balance} tone={s.balance >= 0 ? "text-success" : "text-destructive"} sub={s.income ? `Taxa de poupança ${(s.savingsRate * 100).toFixed(1)}%` : "Sem entradas no mês"} />
-          <div className="grid min-w-0 gap-3 md:col-span-3 md:grid-cols-2 md:gap-4">
+          <div className="grid min-w-0 gap-3 md:col-span-3 md:grid-cols-3 md:gap-4">
             <SplitDetails kind="essential" txs={txs} month={month} summary={s} />
             <SplitDetails kind="type" txs={txs} month={month} summary={s} />
+            <SplitDetails kind="payment" txs={txs} month={month} summary={s} />
           </div>
           <RuleDetails txs={txs} month={month} summary={s} />
 

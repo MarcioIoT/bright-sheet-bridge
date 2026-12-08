@@ -24,3 +24,7 @@
 # Fixed vs variable on the dashboard
 
 - [x] Clickable fixed/variable expenses indicator with month-by-month and yearly comparison.
+
+# Credit card vs immediate payments on the dashboard
+
+- [x] Clickable credit-card/immediate payment indicator with month-by-month and yearly comparison.
