@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis } from "recharts";
-import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles, Trash2, Wand2, LayoutDashboard, List, Target, BookOpen, Rocket } from "lucide-react";
+import { ArrowDownRight, ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight, Sparkles, Trash2, Wand2, LayoutDashboard, List, Target, BookOpen, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Methods } from "@/components/Methods";
 import { NavMenu } from "@/components/NavMenu";
@@ -172,15 +172,15 @@ function QuickAdd({ onAdd }: { onAdd: (t: Omit<Tx, "id">) => void }) {
   const today = new Date().toISOString().slice(0, 10);
   const preview = text.trim() ? parseQuick(text, today) : null;
   return (
-    <form onSubmit={(e) => { e.preventDefault(); if (preview) { onAdd(preview); setText(""); } }} className="rounded-3xl border border-border bg-card p-4">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 md:flex">
-        <Wand2 className="size-5 shrink-0 text-primary" />
-        <input value={text} onChange={(e) => setText(e.target.value)} placeholder='Ex.: ifood 42,50 no crédito' aria-label="Lançamento rápido" className="min-w-0 flex-1 w-full bg-transparent text-base outline-hidden md:text-lg placeholder:text-muted-foreground" />
-        <Button disabled={!preview} className="col-span-2 h-11 w-full shrink-0 rounded-full px-5 text-sm font-bold md:w-auto">Lançar</Button>
+    <form onSubmit={(e) => { e.preventDefault(); if (preview) { onAdd(preview); setText(""); } }}>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border border-border bg-card py-1 pl-4 pr-1">
+        <Wand2 className="size-4 shrink-0 text-primary" />
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder='Ex.: ifood 42,50 no crédito' aria-label="Lançamento rápido" className="h-9 min-w-0 w-full bg-transparent text-base outline-hidden placeholder:text-muted-foreground md:text-sm" />
+        <Button size="icon" disabled={!preview} aria-label="Lançar" className="size-9 shrink-0 rounded-full"><ArrowUp className="size-4" /></Button>
       </div>
       {preview && (
-        <p className="mt-3 flex flex-wrap items-center gap-2 pl-8 text-xs text-muted-foreground">
-          <Sparkles className="size-3 text-accent" /> Entendi:
+        <p className="mt-2 flex flex-wrap items-center gap-1.5 px-4 text-xs text-muted-foreground">
+          <Sparkles className="size-3 text-accent" />
           <span className="rounded-full bg-secondary px-2 py-0.5 font-mono text-foreground">{brl(preview.amount)}</span>
           <span className="rounded-full bg-secondary px-2 py-0.5">{TYPE_LABEL[preview.type]}</span>
           <span className="rounded-full bg-secondary px-2 py-0.5">{preview.category}</span>
