@@ -8,9 +8,9 @@ import { healthHistory } from "@/lib/health-history";
 type Metric = "income" | "out" | "balance";
 const LABELS: Record<Metric, string> = { income: "Entradas", out: "Saídas", balance: "Sobra" };
 
-export function MetricDetails({ metric, txs, month, value, icon, sub, tone }: {
+export function MetricDetails({ metric, txs, month, value, icon, sub, tone, className = "" }: {
   metric: Metric; txs: Tx[]; month: string; value: number;
-  icon?: ReactNode; sub?: string; tone?: string;
+  icon?: ReactNode; sub?: string; tone?: string; className?: string;
 }) {
   const [year, setYear] = useState(Number(month.slice(0, 4)));
   const [selected, setSelected] = useState<string | null>(month);
@@ -24,7 +24,7 @@ export function MetricDetails({ metric, txs, month, value, icon, sub, tone }: {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" aria-label={`Ver detalhes de ${triggerLabel}`} onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className="block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left hover:bg-secondary md:p-6">
+        <Button variant="ghost" aria-label={`Ver detalhes de ${triggerLabel}`} onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className={`block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left hover:bg-secondary md:p-6 ${className}`}>
           <span className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm font-semibold text-muted-foreground"><span className="flex min-w-0 items-center gap-2">{icon}{triggerLabel}</span><ChevronRight aria-hidden="true" /></span>
           <span className={`mt-2 block break-words font-mono text-xl font-normal md:text-2xl ${tone ?? ""}`}>{brl(value)}</span>
           {sub && <span className="mt-1 block text-xs font-normal text-muted-foreground">{sub}</span>}

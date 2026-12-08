@@ -152,6 +152,19 @@ export function spendByCategory(s: ReturnType<typeof summarize>, nonEssential: b
   return Object.entries(totals).sort((x, y) => y[1] - x[1]);
 }
 
+/** Saídas divididas em despesas fixas e variáveis, com a fatia de cada uma no total. */
+export function fixedVariableSplit(s: ReturnType<typeof summarize>) {
+  const share = (v: number) => (s.out > 0 ? v / s.out : 0);
+  return { fixed: s.fixed, variable: s.variable, fixedShare: share(s.fixed), variableShare: share(s.variable) };
+}
+
+/** Saídas por categoria de um tipo de despesa (fixa ou variável), da maior para a menor. */
+export function spendByType(s: ReturnType<typeof summarize>, type: Exclude<TxType, "ganho">) {
+  const totals: Record<string, number> = {};
+  for (const t of s.list) if (t.type === type) totals[t.category] = (totals[t.category] ?? 0) + t.amount;
+  return Object.entries(totals).sort((x, y) => y[1] - x[1]);
+}
+
 /** Regra 50/30/20 (Elizabeth Warren): necessidades, desejos e poupança como % da renda. */
 export function rule503020(s: ReturnType<typeof summarize>) {
   const needs = essentialSplit(s).essential;

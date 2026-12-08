@@ -20,3 +20,7 @@
 # Essential vs non-essential on the dashboard
 
 - [x] Replace the "Não essenciais" indicator with a clickable essential/non-essential split, with month-by-month and yearly comparison.
+
+# Fixed vs variable on the dashboard
+
+- [x] Clickable fixed/variable expenses indicator with month-by-month and yearly comparison.

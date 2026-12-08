@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { essentialSplit, parseQuick, rule503020Status, spendByCategory, summarize, type Tx } from "../lib/finance";
+import { essentialSplit, fixedVariableSplit, parseQuick, rule503020Status, spendByCategory, spendByType, summarize, type Tx } from "../lib/finance";
 
 const base = { payment: "Pix", description: "x", essential: true } as const;
 const txs: Tx[] = [
@@ -63,5 +63,25 @@ describe("essenciais × não essenciais", () => {
     const s = summarize(txs, "2026-11");
     expect(spendByCategory(s, false)).toEqual([["Moradia", 400]]);
     expect(spendByCategory(s, true)).toEqual([["Lazer & Passeios", 100]]);
+  });
+});
+
+describe("fixos × variáveis", () => {
+  it("splits outflows by expense type with each share of the total", () => {
+    const split = fixedVariableSplit(summarize(txs, "2026-11"));
+    expect(split.fixed).toBe(400);
+    expect(split.variable).toBe(100);
+    expect(split.fixedShare).toBe(0.8);
+    expect(split.variableShare).toBe(0.2);
+  });
+  it("has no shares without outflows", () => {
+    const split = fixedVariableSplit(summarize(txs, "2026-01"));
+    expect(split.fixedShare).toBe(0);
+    expect(split.variableShare).toBe(0);
+  });
+  it("lists each type's categories", () => {
+    const s = summarize(txs, "2026-11");
+    expect(spendByType(s, "fixa")).toEqual([["Moradia", 400]]);
+    expect(spendByType(s, "variavel")).toEqual([["Lazer & Passeios", 100]]);
   });
 });

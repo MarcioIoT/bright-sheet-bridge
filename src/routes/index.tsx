@@ -7,7 +7,7 @@ import { Methods } from "@/components/Methods";
 import { NavMenu } from "@/components/NavMenu";
 import { Projects } from "@/components/Projects";
 import { HealthDetails } from "@/components/HealthDetails";
-import { EssentialDetails } from "@/components/EssentialDetails";
+import { SplitDetails } from "@/components/SplitDetails";
 import { MetricDetails } from "@/components/MetricDetails";
 import { RuleDetails } from "@/components/RuleDetails";
 import { brl, CATEGORIES, healthScore, MONTHS, monthKey, parseQuick, PAYMENTS, summarize, useFinance, type Tx, type TxType } from "@/lib/finance";
@@ -82,8 +82,11 @@ function Index() {
           <HealthDetails txs={txs} goals={goals} month={month} score={score} insight={insight(s, goals)} />
           <MetricDetails metric="income" txs={txs} month={month} value={s.income} icon={<ArrowUpRight className="size-4 text-success" />} />
           <MetricDetails metric="out" txs={txs} month={month} value={s.out} icon={<ArrowDownRight className="size-4 text-destructive" />} sub={`Fixas ${brl(s.fixed)} · Variáveis ${brl(s.variable)}`} />
-          <MetricDetails metric="balance" txs={txs} month={month} value={s.balance} tone={s.balance >= 0 ? "text-success" : "text-destructive"} sub={s.income ? `Taxa de poupança ${(s.savingsRate * 100).toFixed(1)}%` : "Sem entradas no mês"} />
-          <EssentialDetails txs={txs} month={month} summary={s} />
+          <MetricDetails metric="balance" className="md:col-span-2" txs={txs} month={month} value={s.balance} tone={s.balance >= 0 ? "text-success" : "text-destructive"} sub={s.income ? `Taxa de poupança ${(s.savingsRate * 100).toFixed(1)}%` : "Sem entradas no mês"} />
+          <div className="grid min-w-0 gap-3 md:col-span-3 md:grid-cols-2 md:gap-4">
+            <SplitDetails kind="essential" txs={txs} month={month} summary={s} />
+            <SplitDetails kind="type" txs={txs} month={month} summary={s} />
+          </div>
           <RuleDetails txs={txs} month={month} summary={s} />
 
           <div className="min-w-0 rounded-3xl bg-card p-4 md:p-6 md:col-span-2">
