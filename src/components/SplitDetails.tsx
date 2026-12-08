@@ -64,7 +64,7 @@ export function SplitDetails({ kind, txs, month, summary }: { kind: Kind; txs: T
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" aria-label={text.trigger} onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className="block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left font-normal hover:bg-secondary md:p-6">
+        <Button variant="ghost" aria-label={text.trigger} onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className="block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left font-normal hover:bg-secondary hover:text-foreground md:p-6">
           <span className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm font-semibold text-muted-foreground"><span className="min-w-0">{text.title}</span><ChevronRight aria-hidden="true" /></span>
           <span className="mt-3 block"><SplitBar s={summary} kind={kind} /></span>
           <span className="mt-3 grid grid-cols-2 gap-3">

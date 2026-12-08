@@ -24,7 +24,7 @@ export function MetricDetails({ metric, txs, month, value, icon, sub, tone, clas
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" aria-label={`Ver detalhes de ${triggerLabel}`} onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className={`block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left hover:bg-secondary md:p-6 ${className}`}>
+        <Button variant="ghost" aria-label={`Ver detalhes de ${triggerLabel}`} onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className={`block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left hover:bg-secondary hover:text-foreground md:p-6 ${className}`}>
           <span className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 text-sm font-semibold text-muted-foreground"><span className="flex min-w-0 items-center gap-2">{icon}{triggerLabel}</span><ChevronRight aria-hidden="true" /></span>
           <span className={`mt-2 block break-words font-mono text-xl font-normal md:text-2xl ${tone ?? ""}`}>{brl(value)}</span>
           {sub && <span className="mt-1 block text-xs font-normal text-muted-foreground">{sub}</span>}

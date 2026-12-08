@@ -67,9 +67,9 @@ function Index() {
           </button>
         </div>
         <div className="flex shrink-0 items-center gap-0 rounded-full bg-card p-1 md:gap-2">
-          <Button variant="ghost" size="icon" aria-label="Mês anterior" onClick={() => shift(-1)} className="size-11 rounded-full hover:bg-secondary"><ChevronLeft className="size-4" /></Button>
+          <Button variant="ghost" size="icon" aria-label="Mês anterior" onClick={() => shift(-1)} className="size-11 rounded-full hover:bg-secondary hover:text-foreground"><ChevronLeft className="size-4" /></Button>
           <span className="w-24 text-center md:w-28 font-mono text-sm">{MONTHS[m - 1]} {y}</span>
-          <Button variant="ghost" size="icon" aria-label="Próximo mês" onClick={() => shift(1)} className="size-11 rounded-full hover:bg-secondary"><ChevronRight className="size-4" /></Button>
+          <Button variant="ghost" size="icon" aria-label="Próximo mês" onClick={() => shift(1)} className="size-11 rounded-full hover:bg-secondary hover:text-foreground"><ChevronRight className="size-4" /></Button>
         </div>
       </header>
 

@@ -44,7 +44,7 @@ export function RuleDetails({ txs, month, summary }: { txs: Tx[]; month: string;
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" aria-label="Ver detalhes da regra 50/30/20" onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className="block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left font-normal hover:bg-card/80 md:col-span-3 md:p-6">
+        <Button variant="ghost" aria-label="Ver detalhes da regra 50/30/20" onClick={() => { setYear(Number(month.slice(0, 4))); setSelected(month); }} className="block h-auto min-w-0 whitespace-normal rounded-3xl bg-card p-4 text-left font-normal hover:bg-secondary hover:text-foreground md:col-span-3 md:p-6">
           <span className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
             <span className="min-w-0 text-sm font-semibold text-muted-foreground">Regra 50/30/20</span>
             <span className="flex shrink-0 items-center gap-1 text-sm font-semibold"><span className={cardStatus.ok ? "text-success" : summary.income > 0 ? "text-destructive" : "text-muted-foreground"}>{cardStatus.label}</span><ChevronRight aria-hidden="true" className="size-4 text-muted-foreground" /></span>
