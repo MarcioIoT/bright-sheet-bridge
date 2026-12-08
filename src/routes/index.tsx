@@ -8,6 +8,7 @@ import { NavMenu } from "@/components/NavMenu";
 import { Projects } from "@/components/Projects";
 import { HealthDetails } from "@/components/HealthDetails";
 import { MetricDetails } from "@/components/MetricDetails";
+import { RuleDetails } from "@/components/RuleDetails";
 import { brl, CATEGORIES, healthScore, MONTHS, monthKey, parseQuick, PAYMENTS, summarize, useFinance, type Tx, type TxType } from "@/lib/finance";
 
 export const Route = createFileRoute("/")({
@@ -82,6 +83,7 @@ function Index() {
           <MetricDetails metric="out" txs={txs} month={month} value={s.out} icon={<ArrowDownRight className="size-4 text-destructive" />} sub={`Fixas ${brl(s.fixed)} · Variáveis ${brl(s.variable)}`} />
           <MetricDetails metric="balance" txs={txs} month={month} value={s.balance} tone={s.balance >= 0 ? "text-success" : "text-destructive"} sub={s.income ? `Taxa de poupança ${(s.savingsRate * 100).toFixed(1)}%` : "Sem entradas no mês"} />
           <Stat label="Não essenciais" value={s.nonEssential} sub={s.out ? `${((s.nonEssential / s.out) * 100).toFixed(0)}% das saídas` : "—"} />
+          <RuleDetails txs={txs} month={month} summary={s} />
 
           <div className="min-w-0 rounded-3xl bg-card p-4 md:p-6 md:col-span-2">
             <p className="mb-4 text-sm font-semibold text-muted-foreground">Últimos 6 meses</p>

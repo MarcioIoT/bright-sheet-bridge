@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseQuick, summarize, type Tx } from "../lib/finance";
+import { parseQuick, rule503020Status, summarize, type Tx } from "../lib/finance";
 
 const base = { payment: "Pix", description: "x", essential: true } as const;
 const txs: Tx[] = [
@@ -23,5 +23,25 @@ describe("parseQuick", () => {
     expect(t?.amount).toBe(25.9);
     expect(t?.category).toBe("Uber & Corridas");
     expect(t?.payment).toBe("Cartão de Crédito");
+  });
+});
+
+describe("regra 50/30/20 — diagnóstico", () => {
+  const status = (needs: number, wants: number, savings: number, income = 1000) =>
+    rule503020Status({ needs, wants, savings, needsValue: needs * income }, income).label;
+  it("is balanced at exactly 50% needs, 30% wants and 20% future", () => {
+    expect(rule503020Status({ needs: 0.5, wants: 0.3, savings: 0.2, needsValue: 500 }, 1000)).toEqual({ ok: true, label: "Equilibrado" });
+  });
+  it("flags needs above 50% of income first", () => {
+    expect(status(0.6, 0.35, 0.05)).toBe("Necessidades sob pressão");
+  });
+  it("flags wants above 30% of income", () => {
+    expect(status(0.4, 0.45, 0.15)).toBe("Desejos elevados");
+  });
+  it("flags a future share below 20%", () => {
+    expect(status(0.5, 0.3, 0.1)).toBe("Futuro abaixo do ideal");
+  });
+  it("gives no verdict without income", () => {
+    expect(status(0, 0, 0, 0)).toBe("Sem entradas no período");
   });
 });

@@ -12,3 +12,7 @@
 
 - [x] Make income, expenses and balance indicators open monthly and yearly values.
 - [x] Verify all three indicators and period switching on mobile and desktop.
+
+# 50/30/20 rule on the dashboard
+
+- [x] Tricolor balance bar on the dashboard, opening month-by-month and yearly comparison.

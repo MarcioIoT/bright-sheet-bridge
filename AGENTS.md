@@ -37,3 +37,4 @@ use the editor.
 - Transactions' source of truth is the Google Sheet (tab "Lancamentos", via the Google Sheets connector in src/lib/sheets.server.ts); localStorage is only a fast-open cache and goals stay local, because the user edits the sheet directly too.
 - Projects come from the sheet tab "Metas_Projetos" (rows pre-seeded with IDs PRJ###): new projects fill the first row with an ID but no name, delete clears B:M keeping the ID, so the sheet's ID sequence stays intact.
 - Main menu order/visibility is a per-device preference in localStorage (src/lib/nav-prefs.ts, rendered by NavMenu via the shadcn ContextMenu, which handles both right-click and touch long-press); the last visible item can't be hidden so navigation never disappears.
+- RuleDetails (50/30/20 card and dialog) derives its buckets from rule503020 over healthHistory summaries and its verdict from rule503020Status, so the dashboard, the Métodos tab and period comparisons never disagree.

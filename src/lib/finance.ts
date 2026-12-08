@@ -142,6 +142,15 @@ export function rule503020(s: ReturnType<typeof summarize>) {
   return { needs: r(needs), wants: r(s.nonEssential), savings: r(Math.max(0, s.balance)), needsValue: needs };
 }
 
+/** Diagnóstico da regra 50/30/20: o primeiro limite estourado, na ordem necessidades > desejos > futuro. */
+export function rule503020Status(r: ReturnType<typeof rule503020>, income: number) {
+  if (income <= 0) return { ok: false, label: "Sem entradas no período" };
+  if (r.needs > 0.5) return { ok: false, label: "Necessidades sob pressão" };
+  if (r.wants > 0.3) return { ok: false, label: "Desejos elevados" };
+  if (r.savings < 0.2) return { ok: false, label: "Futuro abaixo do ideal" };
+  return { ok: true, label: "Equilibrado" };
+}
+
 /** Reserva de emergência: 6 meses do custo de vida essencial. */
 export const emergencyTarget = (monthlyEssential: number, months = 6) => monthlyEssential * months;
 
